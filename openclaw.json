@@ -1,0 +1,64 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/Users/szymonkozak/Documents/code/review_assistant",
+      "model": {
+        "primary": "ollama/qwen2.5:72b"
+      },
+      "models": {
+        "ollama/qwen2.5:72b": { "alias": "Local-72B (Ollama)" },
+        "ollama/llama3.1:70b": { "alias": "Local-Llama-70B (Ollama)" },
+        "ollama/qwen2.5:7b": { "alias": "Local-7B (Ollama)" },
+        "ollama/mistral:7b": { "alias": "Local-Mistral-7B (Ollama)" }
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://localhost:11434/v1",
+        "api": "openai-completions",
+        "injectNumCtxForOpenAICompat": true,
+        "models": [
+          {
+            "id": "qwen2.5:72b",
+            "name": "Qwen 2.5 72B (Local)",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 32768,
+            "maxTokens": 8192
+          },
+          {
+            "id": "llama3.1:70b",
+            "name": "Llama 3.1 70B (Local)",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 131072,
+            "maxTokens": 8192
+          },
+          {
+            "id": "qwen2.5:7b",
+            "name": "Qwen 2.5 7B (Local)",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 32768,
+            "maxTokens": 4096
+          },
+          {
+            "id": "mistral:7b",
+            "name": "Mistral 7B (Local)",
+            "reasoning": false,
+            "input": ["text"],
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "contextWindow": 32768,
+            "maxTokens": 4096
+          }
+        ]
+      }
+    }
+  }
+}
